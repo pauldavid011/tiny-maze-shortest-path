@@ -1,12 +1,9 @@
-from glob import*
-i=glob('/input/*')[0]
-a=open(i).read().split()[1:];o=''
-while a:
- R,C=map(int,a[:2]);a=a[2:];w=C+2
- g='#'*w+'##'.join(a[:R])+'#'*w;a=a[R:]
- s={g.index('S'):0};q=[*s]
- for x in q:
-  for n in x-1,x+1,x-w,x+w:
-   if g[n]>'#'and n not in s:s[n]=s[x]+1;q+=n,
- o+=f"{s.get(g.index('E'),-1)}\n"
-open('/output/'+i[7:-2]+'out','w').write(o)
+B=open;from os import*
+d,o=[getenv(f'MAKEFUN_{x}PUT_DIR',f'/{x.lower()}put')+'/'for x in('IN','OUT')];f,=listdir(d)
+L=B(d+f).read().split();n=lambda:int(L.pop(0));o=B(o+f[:-2]+'out','w');n()
+while L:
+ r=n();w=n()+1;m='#'.join(L[:r])+'#'*w;L=L[r:];d={m.index('S'):0};q=[*d]
+ for p in q:
+  for x in(-1,1,-w,w):
+   if m[y:=p+x]!='#'and y not in d:d[y]=d[p]+1;q+=y,
+ print(d.get(m.index('E'),-1),file=o)
